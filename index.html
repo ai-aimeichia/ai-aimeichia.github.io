@@ -298,6 +298,38 @@
   .mcp-forecast{margin:0 0 14px;font-size:15.5px}
   .mcp-forecast .k{font-weight:700;color:var(--teal)}
   .mcp-subhead{margin:18px 0 10px;font-size:15.5px;font-weight:700;letter-spacing:.03em}
+
+  .blk.weekly h2 .dot{background:var(--gold)}
+  .weekly-note{color:var(--muted);font-size:14.5px;margin:0 0 6px 20px}
+  .weekly-chart{margin:20px 0 4px}
+  .weekly-chart h3{margin:0 0 6px;font-size:15.5px;font-weight:700;letter-spacing:.03em}
+  .weekly-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .weekly-legend .sw{display:inline-block;width:22px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
+  .weekly-legend .sw.a{background:var(--accent)}
+  .weekly-legend .sw.b{background:var(--rose)}
+  .wbar-row{display:grid;grid-template-columns:62px 1fr;gap:4px 12px;align-items:center;margin:0 0 14px}
+  .wbar-row .loc{font-weight:700;font-size:15px}
+  .wbar-pair{display:grid;gap:5px;min-width:0}
+  .wbar-line{display:grid;grid-template-columns:1fr 118px;gap:10px;align-items:center}
+  .wbar-track{height:16px;background:var(--accent-soft);border-radius:999px;overflow:hidden}
+  .wbar-fill{height:100%;border-radius:999px;background:var(--accent);min-width:2px}
+  .wbar-fill.b{background:var(--rose)}
+  .wbar-val{font-size:13.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wbar-val b{color:var(--ink)}
+  .weekly-table-wrap{overflow-x:auto;margin:12px 0 4px;-webkit-overflow-scrolling:touch}
+  table.weekly-table{width:100%;min-width:520px;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+  table.weekly-table th,table.weekly-table td{padding:8px 10px;text-align:right;white-space:nowrap}
+  table.weekly-table th{background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:13.5px}
+  table.weekly-table th:first-child,table.weekly-table td:first-child{text-align:left;font-weight:700}
+  table.weekly-table tbody tr+tr td{border-top:1px dashed var(--line)}
+  table.weekly-table td.advice{text-align:left;white-space:normal;min-width:190px}
+  table.weekly-table td.level{text-align:left;font-weight:700;color:var(--teal)}
+  .weekly-alerts{margin-top:20px}
+  @media (max-width:560px){
+    .wbar-row{grid-template-columns:52px 1fr;gap:4px 8px}
+    .wbar-line{grid-template-columns:1fr 104px;gap:7px}
+    .wbar-val{font-size:12.5px}
+  }
   footer{margin-top:44px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.9}
   footer .rule{height:1px;background:var(--line);margin-bottom:20px}
   @media (max-width:560px){
@@ -2274,6 +2306,184 @@ var DAYS = [
    "url": "https://www.fulcruminsights.io/ai-news/2026-12-27"
   }
  ]
+,
+ "weeklyAnalysis": {
+ "title": "過去一週校驗分析（2026-12-22–12-28）",
+ "rangeNote": "範圍註明：12/22 台北 6 小時、12/23 台北與玉山 23 時次測試查詢、12/24 竹子湖與高雄 13 時次補充查詢、12/25–28 四地正式 24 時次。加權平均只算正式期間（台北、玉山 12/24–28；竹子湖、高雄 12/25–28）。",
+ "tempWeighted": [
+  {
+   "name": "台北",
+   "mae": 0.89,
+   "bias": 0.06
+  },
+  {
+   "name": "高雄",
+   "mae": 1.04,
+   "bias": 0.33
+  },
+  {
+   "name": "竹子湖",
+   "mae": 1.21,
+   "bias": 1.04
+  },
+  {
+   "name": "玉山",
+   "mae": 1.78,
+   "bias": 1.64
+  }
+ ],
+ "dailyMae": {
+  "dates": [
+   "12/24",
+   "12/25",
+   "12/26",
+   "12/27",
+   "12/28"
+  ],
+  "rows": [
+   {
+    "name": "台北",
+    "values": [
+     1.2,
+     1.22,
+     1.25,
+     0.5,
+     0.3
+    ],
+    "star": []
+   },
+   {
+    "name": "玉山",
+    "values": [
+     1.77,
+     2.09,
+     2.82,
+     1.22,
+     1.23
+    ],
+    "star": []
+   },
+   {
+    "name": "竹子湖",
+    "values": [
+     0.78,
+     0.61,
+     1.47,
+     1.8,
+     0.97
+    ],
+    "star": [
+     0
+    ]
+   },
+   {
+    "name": "高雄",
+    "values": [
+     0.78,
+     0.78,
+     1.15,
+     1.43,
+     0.81
+    ],
+    "star": [
+     0
+    ]
+   }
+  ],
+  "note": "單位 °C；* 為 12/24 補充查詢 13 時次，其餘為正式 24 時次。台北 12/27–28 明顯收斂至 0.50、0.30；玉山全週最高。"
+ },
+ "rain": [
+  {
+   "name": "台北",
+   "forecast": 17.0,
+   "observed": 5.5,
+   "ratio": "3.1 倍"
+  },
+  {
+   "name": "玉山",
+   "forecast": 11.7,
+   "observed": 5.5,
+   "ratio": "2.1 倍"
+  },
+  {
+   "name": "竹子湖",
+   "forecast": 56.2,
+   "observed": 36.0,
+   "ratio": "1.6 倍"
+  },
+  {
+   "name": "高雄",
+   "forecast": 0.5,
+   "observed": 1.5,
+   "ratio": "0.3 倍"
+  }
+ ],
+ "alerts": [
+  {
+   "k": "風向一致率警訊",
+   "v": "台北 4%／8%",
+   "n": "台北 12/26 僅 4%、12/27 僅 8%，12/28 回升至 75%；高雄 83–100%、竹子湖 71–100%，相對穩定。寒流期間台北風向不可靠。"
+  },
+  {
+   "k": "風速偏差",
+   "v": "台北低估",
+   "n": "台北系統性低估，冷空氣期間約 −1.5 m/s；高雄高估 +0.7～+1.9 m/s；玉山波動極大。"
+  },
+  {
+   "k": "相對溼度偏差",
+   "v": "台北偏濕",
+   "n": "台北偏濕（約 +10 個百分點）、玉山偏乾、竹子湖最穩、高雄偏乾。"
+  },
+  {
+   "k": "玉山觀測缺值",
+   "v": "97／120 時次",
+   "n": "正式五天實際校驗 97／120 時次（81%），解讀玉山指標時須留意缺值。"
+  }
+ ],
+ "trust": [
+  {
+   "item": "台北溫度",
+   "level": "高",
+   "advice": "可直接參考"
+  },
+  {
+   "item": "高雄溫度",
+   "level": "中高",
+   "advice": "轉換日預留 ±1.5°C"
+  },
+  {
+   "item": "竹子湖溫度",
+   "level": "中",
+   "advice": "扣約 1°C 再看"
+  },
+  {
+   "item": "玉山溫度",
+   "level": "中低",
+   "advice": "扣約 1.5°C；強冷時扣 2–3°C"
+  },
+  {
+   "item": "台北雨量",
+   "level": "打折看",
+   "advice": "只取預報量三至五成"
+  },
+  {
+   "item": "竹子湖雨量（轉乾日）",
+   "level": "打折看",
+   "advice": "只取預報量二至五成"
+  },
+  {
+   "item": "台北寒流風向",
+   "level": "低",
+   "advice": "不可靠，勿直接採用"
+  },
+  {
+   "item": "玉山風速",
+   "level": "低",
+   "advice": "波動極大，勿直接採用"
+  }
+ ],
+ "conclusion": "MCP 最適合看台北溫度與四地趨勢；山區溫度要扣、台北與竹子湖雨量打折、台北寒流風向不可靠。"
+}
 },
 {
  "date": "2026-12-27",
@@ -9639,6 +9849,64 @@ function mcpBlock(m){
   }
   return h+"</section>";
 }
+
+function weeklyBlock(w){
+  if(!w)return "";
+  function bar(label,val,max,cls,suffix){
+    var pct=Math.max(1,Math.min(100,val/max*100));
+    return '<div class="wbar-line"><div class="wbar-track"><div class="wbar-fill'+(cls?" "+cls:"")+
+      '" style="width:'+pct.toFixed(1)+'%"></div></div><span class="wbar-val">'+label+
+      ' <b>'+suffix+'</b></span></div>';
+  }
+  var temp=w.tempWeighted.map(function(r){
+    return '<div class="wbar-row"><span class="loc">'+esc(r.name)+'</span><div class="wbar-pair">'+
+      bar("MAE",r.mae,2,"",r.mae.toFixed(2)+"°C")+
+      bar("偏差",Math.abs(r.bias),2,"b",(r.bias>=0?"+":"")+r.bias.toFixed(2)+"°C")+
+      "</div></div>";
+  }).join("");
+  var dailyHead=w.dailyMae.dates.map(function(d){return "<th>"+esc(d)+"</th>";}).join("");
+  var dailyRows=w.dailyMae.rows.map(function(r){
+    return "<tr><td>"+esc(r.name)+"</td>"+r.values.map(function(v,i){
+      return "<td>"+v.toFixed(2)+(r.star.indexOf(i)>=0?"*":"")+"</td>";
+    }).join("")+"</tr>";
+  }).join("");
+  var rain=w.rain.map(function(r){
+    return '<div class="wbar-row"><span class="loc">'+esc(r.name)+'</span><div class="wbar-pair">'+
+      bar("預報",r.forecast,60,"",r.forecast.toFixed(1)+" mm")+
+      bar("觀測",r.observed,60,"b",r.observed.toFixed(1)+" mm")+
+      '<span class="wbar-val">預報／觀測 <b>'+esc(r.ratio)+"</b></span></div></div>";
+  }).join("");
+  var alerts=w.alerts.map(function(a){
+    return '<div class="verify-card"><p class="k">'+esc(a.k)+'</p><p class="v">'+esc(a.v)+
+      '</p><p class="n">'+esc(a.n)+"</p></div>";
+  }).join("");
+  var trust=w.trust.map(function(r){
+    return "<tr><td>"+esc(r.item)+'</td><td class="level">'+esc(r.level)+
+      '</td><td class="advice">'+esc(r.advice)+"</td></tr>";
+  }).join("");
+  return '<section class="blk weekly"><h2><span class="dot"></span>'+esc(w.title)+"</h2>"+
+    '<p class="sub">MCP 預報對中央氣象署測站觀測的一週總整理：溫度、降雨、風與溼度，及可信度分級。</p>'+
+    '<p class="weekly-note">'+esc(w.rangeNote)+"</p>"+
+    '<div class="weekly-chart"><h3>溫度加權 MAE 與偏差（°C，正值偏暖）</h3>'+
+    '<p class="weekly-legend"><span><span class="sw a"></span>MAE（平均絕對誤差）</span>'+
+    '<span><span class="sw b"></span>偏差（預報−觀測）</span></p>'+temp+
+    '<p class="note">台北 MAE 0.89°C、偏差僅 +0.06°C，最接近無偏；玉山 MAE 1.78°C、偏差 +1.64°C，系統性偏暖最明顯，竹子湖 +1.04°C 次之。</p></div>'+
+    '<div class="weekly-chart"><h3>逐日溫度 MAE（12/24–12/28）</h3>'+
+    '<div class="weekly-table-wrap"><table class="weekly-table"><thead><tr><th>地點</th>'+dailyHead+
+    "</tr></thead><tbody>"+dailyRows+"</tbody></table></div>"+
+    '<p class="note">'+esc(w.dailyMae.note)+"</p></div>"+
+    '<div class="weekly-chart"><h3>降雨總量：預報 vs 觀測（mm）</h3>'+
+    '<p class="weekly-legend"><span><span class="sw a"></span>預報總量</span>'+
+    '<span><span class="sw b"></span>觀測總量</span></p>'+rain+
+    '<p class="note">台北、玉山、竹子湖均高估雨量，台北達 3.1 倍；高雄量小且低估（0.3 倍）。</p></div>'+
+    '<div class="weekly-alerts"><h3 class="mcp-subhead">風、溼度與缺值警訊</h3>'+
+    '<div class="verify-cards">'+alerts+"</div></div>"+
+    '<div class="weekly-chart"><h3>可信度分級與使用建議</h3>'+
+    '<div class="weekly-table-wrap"><table class="weekly-table"><thead><tr><th>項目</th><th>可信度</th><th>建議</th></tr></thead><tbody>'+
+    trust+"</tbody></table></div></div>"+
+    '<p class="verify-conclusion"><span class="k">週結論：</span>'+esc(w.conclusion)+"</p>"+
+    "</section>";
+}
 function renderDay(d,isLatest){
   var sents=d.sentences.map(function(s){
     return '<li><div class="sent-body"><p class="sent-en" lang="en">'+esc(s.en)+'</p>'+
@@ -9695,7 +9963,7 @@ function renderDay(d,isLatest){
     newsBlock("weather","氣象署／國際氣象 Review","1 分鐘・氣象署與國際氣象界的人、事、物",d.weather)+
     newsBlock("ai","AI 新聞 Review","1 分鐘・全球關注的 AI 最新新聞",d.ai,
       "AI review 自 2026 年 12 月 21 日起加入每日排程，這一天還沒有這一段。")+
-    socialBlock(d.social)+mcpBlock(d.mcp)+verifyBlock(d.verify)+sources+
+    socialBlock(d.social)+mcpBlock(d.mcp)+weeklyBlock(d.weeklyAnalysis)+verifyBlock(d.verify)+sources+
     "</article>";
 }
 
