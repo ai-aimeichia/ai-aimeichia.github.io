@@ -57,7 +57,21 @@
   nav.dates a:hover{border-color:var(--accent);color:var(--accent)}
   nav.dates a.latest{background:var(--accent);border-color:var(--accent);color:#fff}
   @media (prefers-color-scheme: dark){ nav.dates a.latest{color:#0e1622} }
-  .search{margin-top:10px}
+  nav.dates a.current{border-color:var(--accent);color:var(--accent);font-weight:700}
+  nav.dates .cat-row{display:flex;gap:6px;align-items:center;overflow-x:auto;
+    padding:8px 2px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav.dates .cat-row::-webkit-scrollbar{display:none}
+  nav.dates .cat-row .lbl{flex:none}
+  nav.dates button.cat{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;
+    padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);
+    color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;
+    transition:border-color .15s,color .15s,background .15s}
+  nav.dates button.cat:hover{border-color:var(--accent);color:var(--accent)}
+  nav.dates button.cat.active{background:var(--accent-soft);border-color:var(--accent);
+    color:var(--accent);font-weight:700}
+  nav.dates button.cat .cdot{flex:none;width:8px;height:8px;border-radius:50%}
+  section.blk{scroll-margin-top:170px}
+  .search{margin:10px 0 2px}
   .search input{width:100%;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);
     background:var(--paper);color:var(--ink);font:inherit;font-size:15.5px;outline:none}
   .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -351,19 +365,20 @@
     <p class="meta">每天早上 <b>6:00</b> 更新・只保留最近 <b>5</b> 天・最新一期 <b id="latestMeta">—</b>・共 <b id="countMeta">—</b> 期</p>
   </header>
 
-  <nav class="dates" aria-label="依日期跳轉">
+  <nav class="dates" aria-label="依日期與類別跳轉">
     <div class="row" id="dateNav"><span class="lbl">日期</span></div>
-    <div class="search">
-      <input id="searchBox" type="search" placeholder="搜尋句子、主題或新聞關鍵字…" aria-label="搜尋內容">
-    </div>
+    <div class="cat-row" id="catNav" aria-label="依類別跳轉"><span class="lbl">類別</span></div>
   </nav>
+  <div class="search">
+    <input id="searchBox" type="search" placeholder="搜尋句子、主題或新聞關鍵字…" aria-label="搜尋內容">
+  </div>
 
   <main id="days"></main>
   <p class="noresult" id="noResult">找不到符合的內容，換個關鍵字試試。</p>
 
   <footer>
     <div class="rule"></div>
-    <p>英文練習（10 分鐘）→ 國際新聞 → 氣象署／國際氣象 → AI 新聞 → 氣象署長官社群話題，每天早上 6:00 依序更新，只保留最近 5 天。<br>
+    <p>英文練習（10 分鐘）→ 國際新聞 → 氣象署／國際氣象 → AI 新聞 → 氣象署長官社群話題，每天早上 6:00 依序更新，只保留最近 5 天；可用上方「日期」選期別、「類別」直接跳到英文練習、新聞、社群話題或 MCP 校驗，不用一直往下滑。<br>
     新聞為當日快速 review，重要資訊請以原始報導與官方發布為準；社群話題與圖卡為企劃建議，未實際發布。</p>
   </footer>
 </div>
@@ -9979,6 +9994,118 @@ DAYS.forEach(function(d,i){
 });
 document.getElementById("latestMeta").textContent=fmtDate(DAYS[0].date);
 document.getElementById("countMeta").textContent=DAYS.length;
+
+/* 類別點選：自動掃描每期既有段落 class 產生，排程新增一期會自動延續，
+   不需要在資料裡另外加錨點。點類別跳到目前所在期別的對應段落；
+   該期沒有這一段（例如週校驗分析只有週一期）時，跳到最近有這一段的一期。 */
+var CATS=[
+  {key:"english",label:"英文練習",sel:"section.blk.english",color:"var(--accent)"},
+  {key:"world",label:"國際新聞",sel:"section.blk.world",color:"var(--gold)"},
+  {key:"weather",label:"氣象新聞",sel:"section.blk.weather",color:"var(--teal)"},
+  {key:"ai",label:"AI 新聞",sel:"section.blk.ai",color:"var(--plum)"},
+  {key:"social",label:"社群話題",sel:"section.blk.social",color:"var(--rose)"},
+  {key:"mcp",label:"MCP 校驗",sel:"section.blk.mcp,section.blk.verify",color:"var(--teal)"},
+  {key:"weekly",label:"週校驗分析",sel:"section.blk.weekly",color:"var(--gold)"}
+];
+var stickyNav=document.querySelector("nav.dates");
+var articles=Array.prototype.slice.call(main.querySelectorAll("article.day"));
+/* 給每個段落補上可分享的錨點 id：d-日期-類別 */
+articles.forEach(function(art){
+  var date=art.id.replace(/^d-/,"");
+  CATS.forEach(function(c){
+    var sec=art.querySelector(c.sel);
+    if(sec&&!sec.id)sec.id="d-"+date+"-"+c.key;
+  });
+});
+var currentDate=DAYS[0].date;
+(function(){
+  var m=/^#d-(\d{4}-\d{2}-\d{2})/.exec(location.hash||"");
+  if(m&&DAYS.some(function(d){return d.date===m[1];}))currentDate=m[1];
+})();
+function navOffset(){return (stickyNav?stickyNav.offsetHeight:0)+10;}
+function scrollToEl(el){
+  var y=el.getBoundingClientRect().top+window.scrollY-navOffset();
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top:Math.max(0,y),behavior:reduce?"auto":"smooth"});
+}
+function markCurrentDate(){
+  nav.querySelectorAll("a").forEach(function(a){
+    a.classList.toggle("current",(a.hash||a.getAttribute("href"))==="#d-"+currentDate);
+  });
+}
+var catNav=document.getElementById("catNav");
+var catBtns={};
+CATS.forEach(function(c){
+  var exists=articles.some(function(art){return !!art.querySelector(c.sel);});
+  if(!exists)return; /* 最近 5 天都沒有這一段就不顯示，例如週分析已滾出保留期 */
+  var b=document.createElement("button");
+  b.type="button";b.className="cat";b.dataset.cat=c.key;
+  b.innerHTML='<span class="cdot" style="background:'+c.color+'"></span>'+c.label;
+  b.setAttribute("aria-label","跳到"+c.label);
+  b.addEventListener("click",function(){
+    var idx=DAYS.findIndex(function(d){return d.date===currentDate;});
+    if(idx<0)idx=0;
+    var order=DAYS.map(function(d,i){return i;})
+      .sort(function(a,b2){return Math.abs(a-idx)-Math.abs(b2-idx)||a-b2;});
+    for(var i=0;i<order.length;i++){
+      var art=articles[order[i]];
+      var sec=art&&art.querySelector(c.sel);
+      if(sec){
+        currentDate=DAYS[order[i]].date;
+        markCurrentDate();
+        setActiveCat(c.key);
+        scrollToEl(sec);
+        try{history.replaceState(null,"","#"+sec.id);}catch(e){}
+        return;
+      }
+    }
+  });
+  catBtns[c.key]=b;
+  catNav.appendChild(b);
+});
+function setActiveCat(key){
+  Object.keys(catBtns).forEach(function(k){
+    catBtns[k].classList.toggle("active",k===key);
+  });
+}
+/* 點日期時記住目前期別，之後點類別就跳該期的段落 */
+nav.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest("a"):null;
+  if(!a)return;
+  var m=/^#d-(\d{4}-\d{2}-\d{2})$/.exec(a.hash||a.getAttribute("href")||"");
+  if(m){currentDate=m[1];markCurrentDate();}
+});
+/* 捲動時同步目前期別與類別高亮 */
+var spyTick=false;
+window.addEventListener("scroll",function(){
+  if(spyTick)return;spyTick=true;
+  requestAnimationFrame(function(){
+    spyTick=false;
+    var probe=navOffset()+60,found=null;
+    articles.forEach(function(art){
+      if(art.style.display==="none")return;
+      var r=art.getBoundingClientRect();
+      if(r.top<=probe&&r.bottom>probe)found=art;
+    });
+    if(found){
+      var date=found.id.replace(/^d-/,"");
+      if(date!==currentDate){currentDate=date;markCurrentDate();}
+      var active=null;
+      CATS.forEach(function(c){
+        var sec=found.querySelector(c.sel);
+        if(sec&&sec.getBoundingClientRect().top<=probe)active=c.key;
+      });
+      setActiveCat(active);
+    }
+  });
+},{passive:true});
+markCurrentDate();
+/* 直接用類別錨點開啟時，補上 sticky 列高度的偏移 */
+(function(){
+  if(!location.hash)return;
+  var el=document.getElementById(location.hash.slice(1));
+  if(el&&el.classList.contains("blk"))setTimeout(function(){scrollToEl(el);},0);
+})();
 
 var currentBtn=null;
 document.addEventListener("click",function(e){
